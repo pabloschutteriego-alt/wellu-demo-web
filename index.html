@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellu — El fondo, no la ola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --abismo: #0E2B27;
+    --abismo-deep: #081C19;
+    --wellu: #1F6E5C;
+    --wellu-light: #2C8A73;
+    --cresta: #8FE3C4;
+    --arena: #EDE3D0;
+    --hueso: #FBF8F2;
+    --ink: #10241F;
+    --ink-soft: #4C6259;
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Sora', -apple-system, sans-serif;
+    --mono: 'Space Mono', 'Courier New', monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family: var(--body); background: var(--hueso); color: var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  ::selection{ background: var(--cresta); color: var(--abismo-deep); }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(20px,5vw,40px); }
+  section{ position:relative; }
+  :focus-visible{ outline: 2px solid var(--cresta); outline-offset: 3px; }
+
+  /* ===== onda animada (motivo de marca) ===== */
+  .wave-strip{
+    height: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Cpath d='M0,30 C25,2 75,2 100,30 C125,58 175,58 200,30' fill='none' stroke='%238FE3C4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 140px 34px;
+    animation: waveScroll 6s linear infinite;
+    opacity:.9;
+  }
+  .wave-strip.on-light{
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Cpath d='M0,30 C25,2 75,2 100,30 C125,58 175,58 200,30' fill='none' stroke='%231F6E5C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    opacity:.5;
+  }
+  @keyframes waveScroll{ from{ background-position-x:0; } to{ background-position-x:140px; } }
+  @media (prefers-reduced-motion: reduce){ .wave-strip{ animation:none; } }
+
+  /* ===== nav ===== */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background: rgba(14,43,39,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(143,227,196,.15);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:16px clamp(20px,5vw,40px); max-width:1180px; margin:0 auto; }
+  .nav-logo{ display:flex; align-items:center; gap:10px; }
+  .nav-logo svg{ width:22px; height:auto; }
+  .nav-word{ font-family:var(--display); font-style:italic; font-weight:600; font-size:1.25rem; color:var(--hueso); }
+  .nav-links{ display:flex; gap:32px; font-size:.88rem; color:var(--cresta); }
+  .nav-links a{ opacity:.85; transition:opacity .2s; }
+  .nav-links a:hover{ opacity:1; }
+  .nav-cta{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+    background:var(--cresta); color:var(--abismo); padding:10px 18px; border-radius:3px; font-weight:700;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow:0 6px 18px -6px rgba(143,227,196,.5); }
+  .nav-mobile-toggle{ display:none; }
+
+  /* ===== hero ===== */
+  .hero{
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, #103A33 0%, var(--abismo) 55%, var(--abismo-deep) 100%);
+    color:var(--hueso); padding: clamp(70px,12vw,120px) 0 0;
+    overflow:hidden;
+  }
+  .hero-inner{ text-align:center; max-width:900px; margin:0 auto; padding:0 clamp(20px,5vw,40px); }
+  .hero-mark{ width:64px; height:auto; margin:0 auto 28px; animation: markFloat 5s ease-in-out infinite; }
+  @keyframes markFloat{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-8px);} }
+  @media (prefers-reduced-motion: reduce){ .hero-mark{ animation:none; } }
+  .hero-eyebrow{ font-family:var(--mono); font-size:.76rem; letter-spacing:.24em; text-transform:uppercase; color:var(--cresta); margin-bottom:22px; }
+  .hero h1{
+    font-family:var(--display); font-weight:600; font-style:italic;
+    font-size:clamp(2.4rem,6vw,4.4rem); line-height:1.08; letter-spacing:-.01em;
+    margin-bottom:26px;
+  }
+  .hero h1 em{ color:var(--cresta); font-style:italic; }
+  .hero p.lead{ font-size:clamp(1rem,1.6vw,1.2rem); color:#BFE0D6; max-width:620px; margin:0 auto 40px; line-height:1.6; }
+  .hero-ctas{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:70px; }
+  .btn-primary, .btn-ghost{
+    font-family:var(--body); font-weight:600; font-size:.95rem; padding:15px 30px; border-radius:4px;
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{ background:var(--cresta); color:var(--abismo); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 26px -10px rgba(143,227,196,.55); }
+  .btn-ghost{ border:1px solid rgba(251,248,242,.3); color:var(--hueso); }
+  .btn-ghost:hover{ border-color:var(--cresta); color:var(--cresta); }
+
+  /* ===== marquee de confianza ===== */
+  .trust-strip{ border-top:1px solid rgba(143,227,196,.15); padding:22px 0; }
+  .trust-strip .wrap{ display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .trust-strip span{ font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#6B8A80; }
+
+  /* ===== problema ===== */
+  .problem{ background:var(--hueso); padding:clamp(70px,10vw,110px) 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .eyebrow{ font-family:var(--mono); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--wellu); margin-bottom:14px; }
+  .section-head h2{ font-family:var(--display); font-weight:600; font-size:clamp(1.9rem,3.6vw,2.6rem); color:var(--abismo); line-height:1.15; }
+  .problem-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .problem-card{ background:#fff; border:1px solid var(--arena); border-radius:10px; padding:32px 28px; }
+  .problem-card .num{
+    width:38px; height:38px; border-radius:50%; background:var(--cresta); color:var(--abismo);
+    font-family:var(--display); font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+  }
+  .problem-card h3{ font-family:var(--display); font-weight:600; font-size:1.2rem; color:var(--abismo); margin-bottom:12px; }
+  .problem-card p{ font-size:.94rem; color:var(--ink-soft); line-height:1.6; }
+
+  /* ===== servicios / etapas ===== */
+  .services{ background:var(--abismo); color:var(--hueso); padding:clamp(70px,10vw,110px) 0; }
+  .services .eyebrow{ color:var(--cresta); }
+  .services .section-head h2{ color:var(--hueso); }
+  .stage-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .stage{ border-radius:12px; padding:36px; }
+  .stage.s1{ background:var(--wellu); }
+  .stage.s2{ background:#123027; border:1px solid rgba(143,227,196,.35); }
+  .stage-tag{ font-family:var(--mono); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--cresta); margin-bottom:14px; }
+  .stage h3{ font-family:var(--display); font-weight:600; font-size:1.7rem; margin-bottom:10px; }
+  .stage .meta{ font-size:.86rem; color:#BFE0D6; opacity:.85; margin-bottom:26px; font-style:italic; }
+  .stage ul{ list-style:none; }
+  .stage li{ position:relative; padding-left:22px; margin-bottom:13px; font-size:.92rem; line-height:1.5; color:#EAF5EF; }
+  .stage li::before{ content:''; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:50%; background:var(--cresta); }
+  .stage-note{ margin-top:22px; font-size:.78rem; color:#8FA89F; font-style:italic; }
+
+  /* ===== planes ===== */
+  .plans{ background:var(--hueso); padding:clamp(70px,10vw,110px) 0; }
+  .plans-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; align-items:stretch; }
+  .plan{ background:#fff; border:1px solid var(--arena); border-radius:12px; padding:34px 28px; display:flex; flex-direction:column; position:relative; }
+  .plan.featured{ background:var(--wellu); color:var(--hueso); border:none; transform:translateY(-10px); box-shadow:0 22px 46px -20px rgba(31,110,92,.5); }
+  .plan-badge{
+    position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+    background:var(--cresta); color:var(--abismo); font-family:var(--mono); font-size:.66rem; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; padding:6px 14px; border-radius:20px;
+  }
+  .plan h4{ font-family:var(--display); font-weight:600; font-size:1.3rem; margin-bottom:8px; }
+  .plan .price{ font-family:var(--display); font-weight:600; font-size:2.1rem; margin-bottom:22px; }
+  .plan .price span{ font-family:var(--body); font-size:.85rem; font-weight:400; opacity:.7; }
+  .plan ul{ list-style:none; margin-bottom:24px; flex-grow:1; }
+  .plan li{ position:relative; padding-left:20px; margin-bottom:11px; font-size:.87rem; line-height:1.5; }
+  .plan li::before{ content:'—'; position:absolute; left:0; opacity:.5; }
+  .plans-foot{ text-align:center; font-size:.82rem; color:var(--ink-soft); font-style:italic; margin-top:36px; }
+
+  /* ===== por qué wellu ===== */
+  .why{ background:var(--arena); padding:clamp(70px,10vw,110px) 0; }
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .why-item{ }
+  .why-item .dot{ width:10px; height:10px; border-radius:50%; background:var(--wellu); margin-bottom:16px; }
+  .why-item h3{ font-family:var(--display); font-weight:600; font-size:1.15rem; color:var(--abismo); margin-bottom:10px; }
+  .why-item p{ font-size:.9rem; color:var(--ink-soft); line-height:1.6; }
+
+  /* ===== caso ===== */
+  .case{ background:var(--hueso); padding:clamp(70px,10vw,110px) 0; }
+  .case-card{ background:var(--abismo); color:var(--hueso); border-radius:16px; padding:clamp(32px,5vw,56px); }
+  .case-card .eyebrow{ color:var(--cresta); }
+  .case-card h3{ font-family:var(--display); font-weight:600; font-size:clamp(1.6rem,3vw,2.1rem); margin:10px 0 14px; }
+  .case-card p.desc{ color:#BFE0D6; font-size:.98rem; max-width:640px; line-height:1.6; margin-bottom:36px; }
+  .case-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:36px; }
+  .case-stat .n{ font-family:var(--display); font-weight:700; font-size:clamp(1.8rem,3vw,2.4rem); color:var(--cresta); }
+  .case-stat .l{ font-size:.8rem; color:#9FB8B0; margin-top:4px; }
+  .case-card .detail{ font-size:.92rem; color:#D7E8E1; line-height:1.7; border-top:1px solid rgba(143,227,196,.2); padding-top:26px; }
+
+  /* ===== cta final ===== */
+  .cta-final{ background:var(--wellu); color:var(--hueso); padding:clamp(70px,11vw,120px) 0; text-align:center; }
+  .cta-final .hero-mark{ animation-duration:4s; }
+  .cta-final h2{ font-family:var(--display); font-weight:600; font-style:italic; font-size:clamp(1.9rem,4vw,3rem); margin-bottom:20px; }
+  .cta-final p{ color:#CFEFE1; max-width:520px; margin:0 auto 36px; font-size:1rem; }
+  .cta-final .btn-primary{ margin:0 auto; display:inline-block; }
+
+  /* ===== footer ===== */
+  footer.site{ background:var(--abismo-deep); color:#7FA69B; padding:50px 0 30px; }
+  .foot-grid{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; margin-bottom:40px; }
+  .foot-logo{ display:flex; align-items:center; gap:10px; }
+  .foot-logo svg{ width:20px; }
+  .foot-logo span{ font-family:var(--display); font-style:italic; font-weight:600; color:var(--hueso); font-size:1.1rem; }
+  .foot-links{ display:flex; gap:48px; flex-wrap:wrap; }
+  .foot-col h5{ font-family:var(--mono); font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; color:var(--cresta); margin-bottom:14px; }
+  .foot-col a{ display:block; font-size:.85rem; margin-bottom:9px; color:#9FB8B0; transition:color .2s; }
+  .foot-col a:hover{ color:var(--cresta); }
+  .foot-bottom{ font-family:var(--mono); font-size:.7rem; letter-spacing:.05em; color:#4C6259; border-top:1px solid rgba(143,227,196,.1); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  /* ===== responsive ===== */
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .problem-grid, .stage-grid, .plans-grid, .why-grid, .case-stats{ grid-template-columns:1fr; }
+    .plan.featured{ transform:none; }
+    .foot-grid{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <svg viewBox="0 0 44 96"><path fill="#8FE3C4" d="M22,2 C30,2 38,10 39,28 C40,46 36,64 34,80 C33,88 28,94 22,94 C16,94 11,88 10,80 C8,64 4,46 5,28 C6,10 14,2 22,2 Z"/><path fill="#0E2B27" d="M13,20 L13,50.8 L18.4,50.8 L18.4,76 L31,42.4 L23.8,42.4 L31,20 Z"/></svg>
+      <span class="nav-word">Wellu</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#planes">Planes</a>
+      <a href="#caso">Casos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="nav-cta" href="#contacto">Empezar proyecto</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <svg class="hero-mark" viewBox="0 0 44 96"><path fill="#8FE3C4" d="M22,2 C30,2 38,10 39,28 C40,46 36,64 34,80 C33,88 28,94 22,94 C16,94 11,88 10,80 C8,64 4,46 5,28 C6,10 14,2 22,2 Z"/><path fill="#0E2B27" d="M13,20 L13,50.8 L18.4,50.8 L18.4,76 L31,42.4 L23.8,42.4 L31,20 Z"/></svg>
+    <div class="hero-eyebrow">Estudio de desarrollo web + estrategia digital</div>
+    <h1>El fondo, <em>no la ola.</em></h1>
+    <p class="lead">Construimos la plataforma digital que sostiene tu negocio — invisible, pero esencial. No armamos vitrinas bonitas: integramos pagos, reservas, catálogos y logística en un solo sistema real.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#contacto">Cotizar mi proyecto</a>
+      <a class="btn-ghost" href="#servicios">Ver cómo trabajamos</a>
+    </div>
+  </div>
+  <div class="wave-strip"></div>
+  <div class="trust-strip">
+    <div class="wrap">
+      <span>Cancún · Riviera Maya</span><span>·</span>
+      <span>Desarrollo a medida</span><span>·</span>
+      <span>Estrategia post-lanzamiento</span>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">El problema</div>
+      <h2>La mayoría de negocios offline llegan a un techo digital</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="num">1</div>
+        <h3>Presencia improvisada</h3>
+        <p>Wix genérico, WooCommerce sin mantenimiento, o nada — sin integración real con la operación diaria.</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">2</div>
+        <h3>Sistemas que no se hablan</h3>
+        <p>Catálogo, reservas, pagos e inventario viven en herramientas distintas, desconectadas entre sí.</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">3</div>
+        <h3>Terceros que no entienden el negocio</h3>
+        <p>Freelancers que arman vitrinas, o agencias que no tocan código — nadie ve el cuadro completo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Cómo trabajamos</div>
+      <h2>Dos etapas, una sola relación</h2>
+    </div>
+    <div class="stage-grid">
+      <div class="stage s1">
+        <div class="stage-tag">Etapa 1 · Pago único</div>
+        <h3>Implementación</h3>
+        <div class="meta">8–10 semanas desde materiales completos</div>
+        <ul>
+          <li>Sitio web / tienda con panel de administración</li>
+          <li>Integraciones reales: pagos, reservas, WhatsApp</li>
+          <li>Diseño responsive, bilingüe si aplica</li>
+          <li>Hosting incluido durante vigencia del contrato</li>
+          <li>Una ronda de ajustes sin costo adicional</li>
+        </ul>
+      </div>
+      <div class="stage s2">
+        <div class="stage-tag">Etapa 2 · Opcional</div>
+        <h3>Estrategia mensual</h3>
+        <div class="meta">Empieza el mes siguiente al lanzamiento</div>
+        <ul>
+          <li>Mantenimiento y actualizaciones del sitio</li>
+          <li>Calendario editorial y dirección de contenido</li>
+          <li>Reportes mensuales de tráfico y métricas</li>
+          <li>Campañas pagadas (Meta Ads) en nivel Crecimiento</li>
+          <li>Soporte prioritario</li>
+        </ul>
+        <div class="stage-note">No incluye producción de contenido — fotografía, video y edición se cotizan aparte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="planes">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="eyebrow">Planes mensuales</div>
+      <h2>Elige el nivel de acompañamiento</h2>
+    </div>
+    <div class="plans-grid">
+      <div class="plan">
+        <h4>Básico</h4>
+        <div class="price">$2,000<span>/mes</span></div>
+        <ul>
+          <li>Mantenimiento del sitio</li>
+          <li>Cambios menores en contenido</li>
+          <li>Calendario editorial básico</li>
+          <li>Reporte simple de tráfico</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <div class="plan-badge">Más vendido</div>
+        <h4>Recomendado</h4>
+        <div class="price">$3,500<span>/mes</span></div>
+        <ul>
+          <li>Todo lo del Básico</li>
+          <li>Catálogo / inventario actualizado</li>
+          <li>Estrategia de contenido y calendario ampliado</li>
+          <li>Reporte mensual completo</li>
+          <li>Soporte prioritario</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h4>Crecimiento</h4>
+        <div class="price">$5,500<span>/mes</span></div>
+        <ul>
+          <li>Todo lo del Recomendado</li>
+          <li>Gestión de campañas pagadas (Meta Ads)</li>
+          <li>Landing pages adicionales</li>
+          <li>Reunión mensual de seguimiento</li>
+        </ul>
+      </div>
+    </div>
+    <p class="plans-foot">Producción de contenido (fotografía, video, diseño de posts) se cotiza aparte en todos los niveles.</p>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Por qué Wellu</div>
+      <h2>No competimos por precio. Competimos por criterio.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="dot"></div>
+        <h3>Vs. freelancers de plantilla</h3>
+        <p>Integramos sistemas reales — pagos, reservas, logística — no armamos vitrinas bonitas sin arquitectura detrás.</p>
+      </div>
+      <div class="why-item">
+        <div class="dot"></div>
+        <h3>Vs. agencias de marketing</h3>
+        <p>Código y estrategia viven en el mismo equipo. No hay silos entre quien desarrolla y quien maneja redes.</p>
+      </div>
+      <div class="why-item">
+        <div class="dot"></div>
+        <h3>Vs. agencias grandes</h3>
+        <p>Trato directo, sin capas de account managers. Alcance explícito por escrito, sin ambigüedad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="caso">
+  <div class="wrap">
+    <div class="case-card">
+      <div class="eyebrow">Caso de referencia</div>
+      <h3>Golf The Mayan</h3>
+      <p class="desc">Tiendas físicas + agencia de servicios + mayoreo B2B — sin presencia digital unificada antes del proyecto.</p>
+      <div class="case-stats">
+        <div class="case-stat"><div class="n">1,000+</div><div class="l">Productos en catálogo</div></div>
+        <div class="case-stat"><div class="n">B2B + B2C</div><div class="l">Mayoreo integrado</div></div>
+        <div class="case-stat"><div class="n">100%</div><div class="l">Operación unificada</div></div>
+      </div>
+      <p class="detail">Sistema de reservas para tee times, catálogo mayorista, panel de administración y pagos integrados — todo en una plataforma que reemplazó procesos manuales y hojas de cálculo dispersas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="contacto">
+  <div class="wrap">
+    <svg class="hero-mark" viewBox="0 0 44 96"><path fill="#0E2B27" d="M22,2 C30,2 38,10 39,28 C40,46 36,64 34,80 C33,88 28,94 22,94 C16,94 11,88 10,80 C8,64 4,46 5,28 C6,10 14,2 22,2 Z"/><path fill="#1F6E5C" d="M13,20 L13,50.8 L18.4,50.8 L18.4,76 L31,42.4 L23.8,42.4 L31,20 Z"/></svg>
+    <h2>Construyamos el fondo,<br>no solo la ola.</h2>
+    <p>Cuéntanos de tu negocio y te mandamos una propuesta con alcance y precio claros — sin ambigüedad, por escrito.</p>
+    <a class="btn-primary" href="#" style="background:#0E2B27; color:#FBF8F2;">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+
+<div class="wave-strip on-light"></div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-logo">
+        <svg viewBox="0 0 44 96"><path fill="#8FE3C4" d="M22,2 C30,2 38,10 39,28 C40,46 36,64 34,80 C33,88 28,94 22,94 C16,94 11,88 10,80 C8,64 4,46 5,28 C6,10 14,2 22,2 Z"/><path fill="#081C19" d="M13,20 L13,50.8 L18.4,50.8 L18.4,76 L31,42.4 L23.8,42.4 L31,20 Z"/></svg>
+        <span>Wellu</span>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Estudio</h5>
+          <a href="#servicios">Servicios</a>
+          <a href="#caso">Casos</a>
+          <a href="#planes">Planes</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contacto</h5>
+          <a href="#">hola@wellu.mx</a>
+          <a href="#">WhatsApp</a>
+        </div>
+        <div class="foot-col">
+          <h5>Ubicación</h5>
+          <a href="#">Cancún, Quintana Roo</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WELLU</span>
+      <span>EL FONDO, NO LA OLA</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
